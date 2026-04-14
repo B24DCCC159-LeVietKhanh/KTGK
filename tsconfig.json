@@ -1,40 +1,45 @@
 {
-	"compilerOptions": {
-		"outDir": "build/dist",
-		"module": "esnext",
-		"target": "esnext",
-		"lib": ["esnext", "dom"],
-		"sourceMap": true,
-		"baseUrl": ".",
-		"jsx": "react-jsx",
-		"resolveJsonModule": true,
-		"allowSyntheticDefaultImports": true,
-		"moduleResolution": "node",
-		"forceConsistentCasingInFileNames": true,
-		"noImplicitReturns": true,
-		"noUnusedLocals": true,
-		"allowJs": true,
-		"skipLibCheck": true,
-		"experimentalDecorators": true,
-		"strict": true,
-		"paths": {
-			"@/*": ["./src/*"],
-			"@@/*": ["./src/.umi/*"],
-			"react": ["./node_modules/@types/react"]
-		}
-	},
-	"include": [
-		"mock/**/*",
-		"src/**/*",
-		"tests/**/*",
-		"test/**/*",
-		"__test__/**/*",
-		"typings/**/*",
-		"config/**/*",
-		".eslintrc.js",
-		".stylelintrc.js",
-		".prettierrc.js",
-		"mock/*"
-	],
-	"exclude": ["node_modules", "build", "dist", "scripts", "src/.umi/*", "webpack", "jest"]
+  "compilerOptions": {
+    "outDir": "build/dist",
+    "module": "esnext",
+    "target": "esnext",
+    "lib": ["esnext", "dom"],
+    "sourceMap": true,
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "moduleResolution": "bundler",           // ← Sửa từ "node" thành "bundler" (khuyến nghị cho React/Vite/Umi)
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "experimentalDecorators": true,
+    "strict": true,
+
+    // Xóa "baseUrl" vì đã deprecated
+    // Paths vẫn giữ nguyên (không cần baseUrl nữa)
+    "paths": {
+      "@/*": ["./src/*"],
+      "@@/*": ["./src/.umi/*"],
+      "react": ["./node_modules/@types/react"]
+    },
+
+    // Thêm dòng này để tắt cảnh báo deprecated tạm thời (an toàn)
+    "ignoreDeprecations": "6.0"
+  },
+  "include": [
+    "mock/**/*",
+    "src/**/*",
+    "tests/**/*",
+    "test/**/*",
+    "__test__/**/*",
+    "typings/**/*",
+    "config/**/*",
+    ".eslintrc.js",
+    ".stylelintrc.js",
+    ".prettierrc.js",
+    "mock/*"
+  ],
+  "exclude": ["node_modules", "build", "dist", "scripts", "src/.umi/*", "webpack", "jest"]
 }
