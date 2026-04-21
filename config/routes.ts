@@ -1,4 +1,4 @@
-﻿export default [
+export default [
   {
     path: '/user',
     layout: false,
@@ -43,11 +43,12 @@
     component: './TodoList',
   },
   {
-    path: '/quan-ly-khoa-hoc',
-    name: 'Quản lý khóa học',
-    icon: 'BookOutlined',
-    component: './QuanLyKhoaHoc',
+  path: '/Th07',
+  name: 'TH07',
+  icon: 'ExperimentOutlined',
+  component: './TH07',
   },
+
 
   // DANH MUC HE THONG
   // {
