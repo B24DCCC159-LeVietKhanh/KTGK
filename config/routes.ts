@@ -43,10 +43,10 @@ export default [
     component: './TodoList',
   },
   {
-  path: '/Th07',
-  name: 'TH07',
-  icon: 'ExperimentOutlined',
-  component: './TH07',
+  path: '/TH08',
+  name: 'TH08 - Theo dõi sức khỏe',
+  icon: 'HeartOutlined',
+  component: './BAITAP/TH08',
   },
 
 
