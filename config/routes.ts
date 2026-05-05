@@ -48,6 +48,12 @@ export default [
   icon: 'HeartOutlined',
   component: './BAITAP/TH08',
   },
+  {
+  path: '/TH09',
+  name: 'TH09 - Theo dõi công việc',
+  icon: 'AppstoreOutlined',
+  component: './BAITAP/TH09',
+  },
 
 
   // DANH MUC HE THONG
