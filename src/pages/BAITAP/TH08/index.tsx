@@ -3,9 +3,9 @@ import {
   Layout, Menu, Card, Row, Col, Statistic, Table, Tag, Button, Modal,
   Form, Input, Select, DatePicker, Popconfirm, Progress, Drawer
 } from 'antd';
-import {
-  HomeOutlined, CalendarOutlined, HeartOutlined,
-  PlusOutlined, EditOutlined, DeleteOutlined, AimOutlined
+import { 
+  HomeOutlined, CalendarOutlined, HeartOutlined, 
+  PlusOutlined, EditOutlined, DeleteOutlined, AimOutlined 
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
 
@@ -45,19 +45,19 @@ interface Goal {
 const TH08: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<'dashboard' | 'workout' | 'health' | 'goals'>('dashboard');
 
-  // Dữ liệu mẫu
+  // Dữ liệu
   const [workouts, setWorkouts] = useState<Workout[]>([
     { id: '1', date: '2026-04-25', type: 'Cardio', duration: 45, calories: 320, note: 'Chạy bộ', status: 'Hoàn thành' },
     { id: '2', date: '2026-04-24', type: 'Strength', duration: 60, calories: 280, note: '', status: 'Hoàn thành' },
     { id: '3', date: '2026-04-23', type: 'Yoga', duration: 30, calories: 150, note: '', status: 'Hoàn thành' },
   ]);
 
-  const [healthData, setHealthData] = useState<HealthMetric[]>([
+  const [healthData] = useState<HealthMetric[]>([
     { id: 'h1', date: '2026-04-25', weight: 68, height: 170, bmi: 23.5, heartRate: 72, sleepHours: 7.5 },
     { id: 'h2', date: '2026-04-20', weight: 69, height: 170, bmi: 23.9, heartRate: 75, sleepHours: 8 },
   ]);
 
-  const [goals, setGoals] = useState<Goal[]>([
+  const [goals] = useState<Goal[]>([
     { id: 'g1', name: 'Giảm 5kg', type: 'Giảm cân', target: 5, current: 2.5, deadline: '2026-05-30', status: 'Đang thực hiện' },
   ]);
 
@@ -65,14 +65,8 @@ const TH08: React.FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [editingWorkout, setEditingWorkout] = useState<Workout | null>(null);
   const [form] = Form.useForm();
-  const [goalForm] = Form.useForm();
 
-  // Tính BMI
-  const calculateBMI = (weight: number, height: number): number => {
-    const heightM = height / 100;
-    return Number((weight / (heightM * heightM)).toFixed(1));
-  };
-
+  // Hàm tính BMI và Tag
   const getBMITag = (bmi: number) => {
     if (bmi < 18.5) return <Tag color="blue">Thiếu cân</Tag>;
     if (bmi < 25) return <Tag color="green">Bình thường</Tag>;
@@ -90,9 +84,9 @@ const TH08: React.FC = () => {
     { title: 'Thời lượng (phút)', dataIndex: 'duration', key: 'duration' },
     { title: 'Calo đốt', dataIndex: 'calories', key: 'calories' },
     { title: 'Ghi chú', dataIndex: 'note', key: 'note' },
-    {
-      title: 'Trạng thái',
-      dataIndex: 'status',
+    { 
+      title: 'Trạng thái', 
+      dataIndex: 'status', 
       key: 'status',
       render: (status: string) => (
         <Tag color={status === 'Hoàn thành' ? 'green' : 'orange'}>{status}</Tag>
@@ -103,17 +97,17 @@ const TH08: React.FC = () => {
       key: 'action',
       render: (_: any, record: Workout) => (
         <>
-          <Button
-            type="link"
-            icon={<EditOutlined />}
+          <Button 
+            type="link" 
+            icon={<EditOutlined />} 
             onClick={() => {
               setEditingWorkout(record);
               form.setFieldsValue(record);
               setIsModalOpen(true);
-            }}
+            }} 
           />
-          <Popconfirm
-            title="Bạn có chắc muốn xóa buổi tập này?"
+          <Popconfirm 
+            title="Bạn có chắc muốn xóa buổi tập này?" 
             onConfirm={() => setWorkouts(workouts.filter(w => w.id !== record.id))}
           >
             <Button type="link" danger icon={<DeleteOutlined />} />
@@ -154,18 +148,10 @@ const TH08: React.FC = () => {
           {currentPage === 'dashboard' && (
             <>
               <Row gutter={[16, 16]}>
-                <Col span={6}>
-                  <Card><Statistic title="Buổi tập tháng này" value={totalWorkoutsThisMonth} /></Card>
-                </Col>
-                <Col span={6}>
-                  <Card><Statistic title="Tổng calo đã đốt" value={totalCalories} suffix=" kcal" /></Card>
-                </Col>
-                <Col span={6}>
-                  <Card><Statistic title="Streak" value={streak} suffix=" ngày" /></Card>
-                </Col>
-                <Col span={6}>
-                  <Card><Statistic title="Mục tiêu hoàn thành" value={65} suffix="%" /></Card>
-                </Col>
+                <Col span={6}><Card><Statistic title="Buổi tập tháng này" value={totalWorkoutsThisMonth} /></Card></Col>
+                <Col span={6}><Card><Statistic title="Tổng calo đã đốt" value={totalCalories} suffix=" kcal" /></Card></Col>
+                <Col span={6}><Card><Statistic title="Streak" value={streak} suffix=" ngày" /></Card></Col>
+                <Col span={6}><Card><Statistic title="Mục tiêu hoàn thành" value={65} suffix="%" /></Card></Col>
               </Row>
 
               <Row gutter={16} style={{ marginTop: 20 }}>
@@ -199,13 +185,13 @@ const TH08: React.FC = () => {
           {/* NHẬT KÝ TẬP LUYỆN */}
           {currentPage === 'workout' && (
             <>
-              <Button
-                type="primary"
-                icon={<PlusOutlined />}
-                onClick={() => {
-                  setEditingWorkout(null);
-                  form.resetFields();
-                  setIsModalOpen(true);
+              <Button 
+                type="primary" 
+                icon={<PlusOutlined />} 
+                onClick={() => { 
+                  setEditingWorkout(null); 
+                  form.resetFields(); 
+                  setIsModalOpen(true); 
                 }}
                 style={{ marginBottom: 16 }}
               >
@@ -219,15 +205,15 @@ const TH08: React.FC = () => {
           {/* NHẬT KÝ CHỈ SỐ SỨC KHỎE */}
           {currentPage === 'health' && (
             <Card title="Nhật ký chỉ số sức khỏe">
-              <Table
-                dataSource={healthData}
+              <Table 
+                dataSource={healthData} 
                 rowKey="id"
                 columns={[
                   { title: 'Ngày', dataIndex: 'date' },
                   { title: 'Cân nặng (kg)', dataIndex: 'weight' },
                   { title: 'Chiều cao (cm)', dataIndex: 'height' },
-                  {
-                    title: 'BMI',
+                  { 
+                    title: 'BMI', 
                     render: (_, record: HealthMetric) => (
                       <>{record.bmi} {getBMITag(record.bmi)}</>
                     )
@@ -264,21 +250,24 @@ const TH08: React.FC = () => {
         </Content>
       </Layout>
 
-      {/* Modal Buổi tập */}
+      {/* Modal thêm/sửa buổi tập */}
       <Modal
         title={editingWorkout ? "Sửa buổi tập" : "Thêm buổi tập mới"}
-        visible={isModalOpen}           // ← Sửa thành visible (phiên bản cũ)
+        visible={isModalOpen}
         onOk={() => form.submit()}
         onCancel={() => setIsModalOpen(false)}
       >
-        <Form form={form} onFinish={(values: any) => {
-          if (editingWorkout) {
-            setWorkouts(workouts.map(w => w.id === editingWorkout.id ? { ...values, id: w.id } : w));
-          } else {
-            setWorkouts([...workouts, { ...values, id: Date.now().toString() }]);
-          }
-          setIsModalOpen(false);
-        }}>
+        <Form 
+          form={form} 
+          onFinish={(values: any) => {
+            if (editingWorkout) {
+              setWorkouts(workouts.map(w => w.id === editingWorkout.id ? { ...values, id: w.id } : w));
+            } else {
+              setWorkouts([...workouts, { ...values, id: Date.now().toString() }]);
+            }
+            setIsModalOpen(false);
+          }}
+        >
           <Form.Item name="date" label="Ngày tập">
             <DatePicker style={{ width: '100%' }} format="YYYY-MM-DD" />
           </Form.Item>
@@ -309,14 +298,14 @@ const TH08: React.FC = () => {
         </Form>
       </Modal>
 
-      {/* Drawer Mục tiêu */}
-      <Drawer
-        title="Thêm mục tiêu mới"
-        visible={isDrawerOpen}           // ← Sửa thành visible
-        onClose={() => setIsDrawerOpen(false)}
+      {/* Drawer mục tiêu */}
+      <Drawer 
+        title="Thêm mục tiêu mới" 
+        visible={isDrawerOpen} 
+        onClose={() => setIsDrawerOpen(false)} 
         width={500}
       >
-        <p>Form thêm mục tiêu sẽ được bổ sung sau...</p>
+        <p>Phần form thêm mục tiêu sẽ được bổ sung sau...</p>
         <Button type="primary" onClick={() => setIsDrawerOpen(false)} style={{ marginTop: 20 }}>
           Đóng
         </Button>
